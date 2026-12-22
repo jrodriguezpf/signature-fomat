@@ -90,7 +90,11 @@ async function usuariosGraph() {
   if (solo.length) {
     for (const id of solo) {
       const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(id)}?$select=${campos}`, { headers: h });
-      if (!res.ok) throw new Error(`Usuario ${DISCRETO ? "(oculto)" : id}: ${res.status}`);
+      if (!res.ok) {
+        // El código de error de Graph (p. ej. Authorization_RequestDenied) no contiene datos personales.
+        const codigo = await res.json().then((j) => j?.error?.code, () => "");
+        throw new Error(`Usuario ${DISCRETO ? "(oculto)" : id}: ${res.status} ${codigo || ""}`);
+      }
       lista.push(await res.json());
     }
   } else {
@@ -166,6 +170,13 @@ async function main() {
     log(`✓ ${u.email} (${html.length} caracteres de HTML${u.foto ? ", con foto" : ", SIN foto"})`);
     log(`    nombre="${u.nombre || ""}" cargo="${u.cargo || ""}" depto="${u.departamento || ""}" tel="${u.telefono || ""}" ext="${u.extension || ""}" movil="${u.movil || ""}"`);
   }
+  // Página raíz mínima (si no, GitHub Pages responde 404 en la URL principal).
+  await writeFile(
+    path.join(SALIDA, "index.html"),
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Firma FOMAT</title></head>` +
+      `<body style="font-family:Arial;margin:40px;">Servicio de firmas de FOMAT. El complemento está en <a href="addin/manifest.xml">addin/manifest.xml</a>.</body></html>`
+  );
+
   // Firma básica para quien no tenga archivo propio (p. ej. un empleado nuevo antes de la próxima ejecución).
   const basica = renderFirma({ nombre: "{{NOMBRE}}", tieneFoto: false }, (n) => `cid:${n}`, cfg);
   await writeFile(
@@ -186,7 +197,8 @@ async function main() {
       if (/\.(xml|js|html|json)$/.test(f)) {
         const txt = (await readFile(path.join(ORIGEN, f), "utf8"))
           .replaceAll(MARCADOR_URL, URL_BASE)
-          .replace(/<AppDomain>[^<]*<\/AppDomain>/, `<AppDomain>${new URL(URL_BASE).origin}</AppDomain>`);
+          .replace(/<AppDomain>[^<]*<\/AppDomain>/, `<AppDomain>${new URL(URL_BASE).origin}</AppDomain>`)
+          .replaceAll("firmas.TU-DOMINIO.org", new URL(URL_BASE).host); // validDomains del manifest.json
         await writeFile(destino, txt);
       } else await copyFile(path.join(ORIGEN, f), destino);
     }

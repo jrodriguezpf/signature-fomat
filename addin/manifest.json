@@ -1,0 +1,195 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json#",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "3d6a2656-c574-4772-b7b0-7fc24ec4d87e",
+  "localizationInfo": {
+    "defaultLanguageTag": "es-ES"
+  },
+  "developer": {
+    "name": "FOMAT Medical Research",
+    "websiteUrl": "https://www.fomatmedical.com/",
+    "privacyUrl": "https://www.fomatmedical.com/",
+    "termsOfUseUrl": "https://www.fomatmedical.com/"
+  },
+  "name": {
+    "short": "Firma FOMAT",
+    "full": "Firma FOMAT"
+  },
+  "description": {
+    "short": "Inserta automáticamente la firma corporativa de FOMAT en los correos.",
+    "full": "Inserta automáticamente la firma corporativa de FOMAT en los correos."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#FF6600",
+  "validDomains": [
+    "firmas.TU-DOMINIO.org"
+  ],
+  "showLoadingIndicator": false,
+  "isFullScreen": false,
+  "defaultBlockUntilAdminAction": false,
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "MailboxItem.ReadWrite.User",
+          "type": "Delegated"
+        }
+      ]
+    }
+  },
+  "extensions": [
+    {
+      "requirements": {
+        "capabilities": [
+          {
+            "name": "Mailbox",
+            "minVersion": "1.1"
+          }
+        ],
+        "scopes": [
+          "mail"
+        ]
+      },
+      "runtimes": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "Mailbox",
+                "minVersion": "1.10"
+              }
+            ],
+            "formFactors": [
+              "desktop"
+            ]
+          },
+          "id": "runtime_1",
+          "type": "general",
+          "code": {
+            "page": "https://firmas.TU-DOMINIO.org/addin/commands.html",
+            "script": "https://firmas.TU-DOMINIO.org/addin/launchevent.js"
+          },
+          "lifetime": "short",
+          "actions": [
+            {
+              "id": "insertarFirmaBoton",
+              "type": "executeFunction",
+              "displayName": "insertarFirmaBoton",
+              "multiselect": false,
+              "supportsNoItemContext": false
+            },
+            {
+              "id": "onNewMessageComposeHandler",
+              "type": "executeFunction",
+              "displayName": "onNewMessageComposeHandler",
+              "multiselect": false,
+              "supportsNoItemContext": false
+            }
+          ]
+        }
+      ],
+      "ribbons": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "Mailbox",
+                "minVersion": "1.10"
+              }
+            ],
+            "scopes": [
+              "mail"
+            ],
+            "formFactors": [
+              "desktop"
+            ]
+          },
+          "contexts": [
+            "mailCompose"
+          ],
+          "tabs": [
+            {
+              "builtInTabId": "TabDefault",
+              "groups": [
+                {
+                  "id": "grupoFirma",
+                  "label": "FOMAT",
+                  "controls": [
+                    {
+                      "id": "botonFirma",
+                      "type": "button",
+                      "label": "Insertar firma",
+                      "icons": [
+                        {
+                          "size": 16,
+                          "url": "https://firmas.TU-DOMINIO.org/addin/icono-16.png"
+                        },
+                        {
+                          "size": 32,
+                          "url": "https://firmas.TU-DOMINIO.org/addin/icono-32.png"
+                        },
+                        {
+                          "size": 80,
+                          "url": "https://firmas.TU-DOMINIO.org/addin/icono-80.png"
+                        }
+                      ],
+                      "supertip": {
+                        "title": "Insertar firma",
+                        "description": "Vuelve a insertar la firma corporativa de FOMAT en este correo."
+                      },
+                      "actionId": "insertarFirmaBoton",
+                      "overriddenByRibbonApi": false,
+                      "enabled": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "autoRunEvents": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "Mailbox",
+                "minVersion": "1.10"
+              }
+            ],
+            "scopes": [
+              "mail"
+            ],
+            "formFactors": [
+              "desktop"
+            ]
+          },
+          "events": [
+            {
+              "type": "newMessageComposeCreated",
+              "actionId": "onNewMessageComposeHandler"
+            }
+          ]
+        }
+      ],
+      "alternates": [
+        {
+          "alternateIcons": {
+            "icon": {
+              "size": 64,
+              "url": "https://firmas.TU-DOMINIO.org/addin/icono-64.png"
+            },
+            "highResolutionIcon": {
+              "size": 64,
+              "url": "https://firmas.TU-DOMINIO.org/addin/icono-128.png"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
