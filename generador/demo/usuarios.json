@@ -1,0 +1,19 @@
+[
+  {
+    "email": "alex.ejemplo@fomatmedical.com",
+    "nombre": "Alex Ejemplo",
+    "cargo": "Clinical Research Coordinator",
+    "departamento": "Clinical Operations",
+    "telefono": "(805) 555-0100",
+    "extension": "123",
+    "foto": "avatar-ejemplo.png"
+  },
+  {
+    "email": "sam.sinfoto@fomatmedical.com",
+    "nombre": "Sam Sin Foto",
+    "cargo": "Recruitment Specialist",
+    "departamento": "Patient Recruitment",
+    "telefono": "(805) 555-0101",
+    "movil": "(805) 555-0199"
+  }
+]

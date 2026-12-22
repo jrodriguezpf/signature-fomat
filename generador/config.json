@@ -1,0 +1,10 @@
+{
+  "web": { "url": "https://www.fomatmedical.com/", "texto": "FomatMedical.com" },
+  "banner": {
+    "url": "https://www.fomatmedical.com/patient-active-studies/",
+    "alt": "FOMAT Medical Research - Join Our Clinical Trials!"
+  },
+  "avisoLegal": "[CONFIDENTIALITY AND PRIVACY NOTICE]<br>The information in this e-mail and in any attachment is confidential property of FOMAT Medical Research and is intended solely for the attention and use of the named addressee(s). The information may be subject to legal, professional or other applicable privileges and any unauthorized use, disclosure, or copying of it is strictly prohibited and may be unlawful. If you received this communication in error, please notify me immediately by return e-mail and destroy this communication and all copies thereof, including all attachments.",
+  "campoExtension": "extensionAttribute1",
+  "imagenesComunes": ["banner.png", "icono-telefono.png", "icono-web.png"]
+}

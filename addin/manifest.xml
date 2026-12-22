@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Manifiesto del add-in de firmas FOMAT.
+     Antes de desplegar, reemplaza https://firmas.TU-DOMINIO.org por la URL donde lo alojes
+     (el generador lo hace solo si defines URL_BASE). -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>3d6a2656-c574-4772-b7b0-7fc24ec4d87e</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>FOMAT Medical Research</ProviderName>
+  <DefaultLocale>es-ES</DefaultLocale>
+  <DisplayName DefaultValue="Firma FOMAT" />
+  <Description DefaultValue="Inserta automáticamente la firma corporativa de FOMAT en los correos." />
+  <IconUrl DefaultValue="https://firmas.TU-DOMINIO.org/addin/icono-64.png" />
+  <HighResolutionIconUrl DefaultValue="https://firmas.TU-DOMINIO.org/addin/icono-128.png" />
+  <SupportUrl DefaultValue="https://www.fomatmedical.com/" />
+  <AppDomains>
+    <AppDomain>https://firmas.TU-DOMINIO.org</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1" />
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://firmas.TU-DOMINIO.org/addin/commands.html" />
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read" />
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.10">
+          <bt:Set Name="Mailbox" />
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <Runtimes>
+            <!-- Outlook web, Outlook nuevo y Mac cargan el HTML; Outlook clásico de Windows carga el JS directamente. -->
+            <Runtime resid="Runtime.Html">
+              <Override type="javascript" resid="Runtime.Js" />
+            </Runtime>
+          </Runtimes>
+          <DesktopFormFactor>
+            <FunctionFile resid="Runtime.Html" />
+
+            <!-- Botón manual "Insertar firma" en la ventana de redacción -->
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="grupoFirma">
+                  <Label resid="Grupo.Label" />
+                  <Control xsi:type="Button" id="botonFirma">
+                    <Label resid="Boton.Label" />
+                    <Supertip>
+                      <Title resid="Boton.Label" />
+                      <Description resid="Boton.Tooltip" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icono.16" />
+                      <bt:Image size="32" resid="Icono.32" />
+                      <bt:Image size="80" resid="Icono.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>insertarFirmaBoton</FunctionName>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+
+            <!-- Inserción automática al crear, responder o reenviar -->
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageComposeHandler" />
+              </LaunchEvents>
+              <SourceLocation resid="Runtime.Html" />
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icono.16" DefaultValue="https://firmas.TU-DOMINIO.org/addin/icono-16.png" />
+          <bt:Image id="Icono.32" DefaultValue="https://firmas.TU-DOMINIO.org/addin/icono-32.png" />
+          <bt:Image id="Icono.80" DefaultValue="https://firmas.TU-DOMINIO.org/addin/icono-80.png" />
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Runtime.Html" DefaultValue="https://firmas.TU-DOMINIO.org/addin/commands.html" />
+          <bt:Url id="Runtime.Js" DefaultValue="https://firmas.TU-DOMINIO.org/addin/launchevent.js" />
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Grupo.Label" DefaultValue="FOMAT" />
+          <bt:String id="Boton.Label" DefaultValue="Insertar firma" />
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="Boton.Tooltip" DefaultValue="Vuelve a insertar la firma corporativa de FOMAT en este correo." />
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

@@ -1,0 +1,7 @@
+{
+  "globalHeaders": {
+    "Access-Control-Allow-Origin": "*",
+    "Cache-Control": "no-cache"
+  },
+  "mimeTypes": { ".json": "application/json", ".xml": "text/xml" }
+}

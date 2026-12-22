@@ -1,0 +1,7 @@
+generador/node_modules/
+generador/salida/
+generador/vista-previa/
+vista-previa/
+prueba-*/
+*.zip
+GUIA-PRUEBA-REAL.md.bak

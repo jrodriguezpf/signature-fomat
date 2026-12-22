@@ -1,0 +1,68 @@
+# Genera las firmas desde Microsoft 365 y las publica en GitHub Pages.
+#
+# Pensado para un repositorio PÚBLICO sin plan de pago:
+#  - Las firmas NO se suben al repositorio: se generan en cada ejecución y van directas a Pages.
+#  - El generador no escribe nombres ni correos en el log (los logs de un repo público son públicos).
+#  - SOLO_USUARIOS es un *secret* (no una variable) para que GitHub lo oculte en el log.
+#  - El artefacto que usa Pages se borra al terminar, para que nadie pueda descargarlo desde la ejecución.
+name: Firmas FOMAT
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # todos los días, 9:00 UTC (1:00 en California)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write # para borrar el artefacto al final
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  firmas:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Instalar dependencias
+        working-directory: generador
+        run: npm install --no-audit --no-fund
+
+      - name: Generar firmas
+        working-directory: generador
+        env:
+          TENANT_ID: ${{ secrets.M365_TENANT_ID }}
+          CLIENT_ID: ${{ secrets.M365_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.M365_CLIENT_SECRET }}
+          SOLO_USUARIOS: ${{ secrets.SOLO_USUARIOS }} # vacío = toda la organización
+          URL_BASE: ${{ steps.pages.outputs.base_url }}
+        run: node generar.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: generador/salida
+          retention-days: 1
+
+      - id: despliegue
+        uses: actions/deploy-pages@v4
+
+      - name: Borrar el artefacto publicado
+        if: always()
+        uses: geekyeggo/delete-artifact@v5
+        with:
+          name: github-pages
+          failOnError: false

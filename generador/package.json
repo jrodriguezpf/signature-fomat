@@ -1,0 +1,14 @@
+{
+  "name": "fomat-firmas-generador",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Genera la firma de cada usuario de M365 (HTML + foto) como archivos estáticos para el add-in de Outlook.",
+  "scripts": {
+    "generar": "node generar.mjs",
+    "demo": "node generar.mjs --demo demo/usuarios.json"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}
