@@ -176,6 +176,12 @@ function insertarFirma(event) {
 function onNewMessageComposeHandler(event) { insertarFirma(event); }
 function insertarFirmaBoton(event) { insertarFirma(event); }
 
+// Outlook web y Outlook nuevo cargan commands.html: inicializa Office.js allí.
+// (En Outlook clásico, runtime solo-JS, onReady puede no existir: por eso se comprueba.)
+if (typeof Office !== "undefined" && typeof Office.onReady === "function") {
+  Office.onReady(function () {});
+}
+
 if (typeof Office !== "undefined" && Office.actions) {
   Office.actions.associate("onNewMessageComposeHandler", onNewMessageComposeHandler);
   Office.actions.associate("insertarFirmaBoton", insertarFirmaBoton);
